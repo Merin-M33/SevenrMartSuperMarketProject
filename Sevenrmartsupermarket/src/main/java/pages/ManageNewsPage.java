@@ -9,11 +9,11 @@ public class ManageNewsPage {
 
 	 protected WebDriver driver;
 		
-	 @FindBy(xpath="(//a[contains(@href,'list-news')])[1]") WebElement newsmoreinfo;
-	 @FindBy(xpath="//a[@onclick='click_button(1)']") WebElement newbutton;
-	 @FindBy(xpath="//textarea[@id='news' and @placeholder='Enter the news']") WebElement newsfield;
+	 @FindBy(xpath="(//a[contains(@href,'list-news') and contains(@class,' nav-link')])") WebElement newsmoreinfo;
+	 @FindBy(xpath="//a[contains(@class,'btn btn-rounded btn-danger')]") WebElement newbutton;
+	 @FindBy(xpath="//textarea[@id='news']") WebElement newsfield;
 	 @FindBy(xpath="//button[@type='submit' and text()='Save']") WebElement savebutton;
-	 @FindBy(xpath="//div[contains(@class,'dismissible')]") WebElement alertview;
+	 @FindBy(xpath="//div[contains(@class,'alert-dismissible')]") WebElement alertsuccess;
 	  
 	 public ManageNewsPage(WebDriver driver) {
 	  this.driver=driver;
@@ -25,14 +25,14 @@ public class ManageNewsPage {
 	 public void clickNewButton() {
 	  newbutton.click();
 	 }
-	 public void newsFieldEntry(String text) {
+	 public void newsFieldText(String text) {
 	  newsfield.sendKeys(text);
 	 }
-	 public void clickSave() {
+	 public void clickSaveButton() {
 	  savebutton.click();
 	 }
 	 public boolean isAlertDisplayed() {
-	  return alertview.isDisplayed();
+	  return alertsuccess.isDisplayed();
 	 }
 		
 	

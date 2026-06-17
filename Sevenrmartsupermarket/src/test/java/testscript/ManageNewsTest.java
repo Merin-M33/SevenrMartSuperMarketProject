@@ -25,8 +25,8 @@ public class ManageNewsTest extends Base{
 	  ManageNewsPage managenews = new ManageNewsPage(driver);
 	  managenews.clickManageNewsMoreInfo();
 	  managenews.clickNewButton();
-	  managenews.newsFieldEntry("India won the WorldCup");
-	  managenews.clickSave();
+	  managenews.newsFieldText("India won the WorldCup");
+	  managenews.clickSaveButton();
 	  boolean alertview=managenews.isAlertDisplayed();
 	  Assert.assertTrue(alertview);
 	 }
